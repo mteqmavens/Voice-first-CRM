@@ -1,0 +1,65 @@
+{
+  "total_tests": 6,
+  "passed": 2,
+  "failed": 4,
+  "test_results": [
+    {
+      "test_name": "Status Update Only",
+      "command": "Update John Smith status to qualified",
+      "expected": "update_status",
+      "success": true,
+      "error": null,
+      "result": {
+        "action": "update_status",
+        "lead": "John Smith",
+        "status": "Qualified",
+        "note": null
+      }
+    },
+    {
+      "test_name": "Note Addition Only",
+      "command": "Add note to Sarah Johnson about budget approval",
+      "expected": "add_note",
+      "success": true,
+      "error": null,
+      "result": {
+        "action": "add_note",
+        "lead": "Sarah Johnson",
+        "status": null,
+        "note": "Budget approval"
+      }
+    },
+    {
+      "test_name": "Status and Note Combined",
+      "command": "Change Mike Chen to proposal and add note about technical review",
+      "expected": "update_status_and_note",
+      "success": false,
+      "error": "Request error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)",
+      "result": null
+    },
+    {
+      "test_name": "Simple Status Change",
+      "command": "Set Lisa Rodriguez to negotiation",
+      "expected": "update_status",
+      "success": false,
+      "error": "Request error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)",
+      "result": null
+    },
+    {
+      "test_name": "Note with About",
+      "command": "Add note about customer feedback to David Kim",
+      "expected": "add_note",
+      "success": false,
+      "error": "Request error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)",
+      "result": null
+    },
+    {
+      "test_name": "Complex Combined Action",
+      "command": "Update Emma Wilson to closed won and mention deal closed for $50K",
+      "expected": "update_status_and_note",
+      "success": false,
+      "error": "Request error: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=60)",
+      "result": null
+    }
+  ]
+}
